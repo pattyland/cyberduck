@@ -266,10 +266,42 @@ public class OpenSshConfig {
     }
 
     private static String dequote(final String value) {
+        final String unquoted;
         if(value.startsWith("\"") && value.endsWith("\"")) {
-            return value.substring(1, value.length() - 1);
+            unquoted = value.substring(1, value.length() - 1);
         }
-        return value;
+        else {
+            unquoted = value;
+        }
+        return unescape(unquoted);
+    }
+
+    private static String unescape(final String value) {
+        final StringBuilder unescaped = new StringBuilder(value.length());
+        boolean escaped = false;
+        for(int i = 0; i < value.length(); i++) {
+            final char c = value.charAt(i);
+            if(escaped) {
+                if(Character.isWhitespace(c)) {
+                    unescaped.append(c);
+                }
+                else {
+                    unescaped.append('\\');
+                    unescaped.append(c);
+                }
+                escaped = false;
+                continue;
+            }
+            if(c == '\\') {
+                escaped = true;
+                continue;
+            }
+            unescaped.append(c);
+        }
+        if(escaped) {
+            unescaped.append('\\');
+        }
+        return unescaped.toString();
     }
 
     private static String nows(final String value) {

@@ -3,6 +3,11 @@ Host alias
     User root
     IdentityFile ~/.ssh/version.cyberduck.ch-rsa
 
+Host alias-escaped-space
+    HostName cyberduck.ch
+    User root
+    IdentityFile ~/.ssh/version\ cyberduck.ch-rsa
+
 Host portalias
     Port 555
 

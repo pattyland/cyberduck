@@ -55,6 +55,18 @@ public class OpenSSHCredentialsConfiguratorTest {
     }
 
     @Test
+    public void testConfigureKnownHostEscapedSpaceInIdentityFile() {
+        OpenSSHCredentialsConfigurator c = new OpenSSHCredentialsConfigurator(
+            new OpenSshConfig(
+                new Local("src/test/resources", "openssh/config")));
+        final Host host = new Host(new TestProtocol(Scheme.sftp), "alias-escaped-space");
+        final Credentials credentials = c.configure(host);
+        assertNotNull(credentials.getIdentity());
+        assertEquals(new Local("~/.ssh/version cyberduck.ch-rsa"), credentials.getIdentity());
+        assertEquals("root", credentials.getUsername());
+    }
+
+    @Test
     public void testConfigureDefaultKey() {
         OpenSSHCredentialsConfigurator c = new OpenSSHCredentialsConfigurator(
             new OpenSshConfig(
